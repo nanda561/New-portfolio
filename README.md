@@ -1,7 +1,6 @@
-💼 Nandakishore Dharalingam – Portfolio
+💼 Nandakishore Dharmalingam – Portfolio
 
-This portfolio is a simple website that shows who I am, what skills I have, and the projects I’ve worked on.
-Anyone—technical or non-technical—can understand it easily.
+This portfolio is a modern, responsive website built with React and Vite that showcases my skills, projects, and professional experience. It features an AI-powered chatbot assistant to help visitors learn more about my work interactively.
 
 👨‍💻 About Me
 
@@ -23,17 +22,19 @@ I have built both frontend and backend applications and have worked on real proj
 
 This website includes:
 
-A short introduction about me
+✅ A short introduction about me
 
-My skills
+✅ My technical skills with interactive icons
 
-My major projects
+✅ My major projects with live demos and GitHub links
 
-Contact details
+✅ **AI Chatbot Assistant** - Ask questions about my projects, skills, and experience
 
-Links to my GitHub and LinkedIn
+✅ Contact details and downloadable resume
 
-The goal is to give a quick and clear view of my capabilities.
+✅ Links to my GitHub, LinkedIn, and social media
+
+The goal is to give a quick, clear, and interactive view of my capabilities.
 
 🚀 Main Projects
 1. Warehouse Management System using Drone
@@ -60,31 +61,88 @@ MySQL database apps
 
 Basic API-based applications
 
-🧩 Tech Used in This Portfolio
+🤖 AI Chatbot Feature
 
-React.js
+This portfolio includes an intelligent chatbot assistant that can answer questions about:
 
-Tailwind CSS
+✅ My background and experience
 
-JavaScript
+✅ Technical skills and expertise
 
-Git & GitHub
+✅ Project details and technologies used
 
-🏃 How to View the Portfolio
+✅ Education and contact information
 
-Clone the repo
+✅ Resume download
 
-Install dependencies
+**Two Modes Available:**
 
-Run the app locally
+1. **Offline Mode (Default)** - Uses keyword matching, works 100% free without any API
+2. **AI Mode (Optional)** - Uses OpenAI or Google Gemini for natural language responses
 
-git clone <repo-url>
-cd portfolio
+🧩 Tech Stack
+
+- **Frontend:** React 19 + Vite
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React, React Icons
+- **3D Graphics:** Three.js, React Three Fiber
+- **Routing:** React Router DOM
+- **AI Integration:** OpenAI API / Google Gemini API (optional)
+- **Version Control:** Git & GitHub
+
+🏃 How to Run Locally
+
+**Step 1: Clone the Repository**
+
+```bash
+git clone https://github.com/nanda561/New-portfolio.git
+cd New-portfolio
+```
+
+**Step 2: Install Dependencies**
+
+```bash
 npm install
-npm start
+```
 
+**Step 3: Run Development Server**
 
-It opens on http://localhost:3000
+```bash
+npm run dev
+```
+
+The portfolio will open at `http://localhost:5173`
+
+**Step 4: Build for Production**
+
+```bash
+npm run build
+npm run preview
+```
+
+🔧 Enable AI Chatbot (Optional)
+
+By default, the chatbot works in **offline mode** using keyword matching. To enable AI-powered responses:
+
+**Option 1: Using OpenAI**
+
+1. Get your API key from [OpenAI Platform](https://platform.openai.com/api-keys)
+2. Create a `.env` file in the root directory:
+
+```env
+VITE_OPENAI_API_KEY=your_openai_api_key_here
+```
+
+**Option 2: Using Google Gemini**
+
+1. Get your API key from [Google AI Studio](https://makersuite.google.com/app/apikey)
+2. Create a `.env` file in the root directory:
+
+```env
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+**Note:** Only one API key is needed. If both are provided, OpenAI will be used. If no API key is provided, the chatbot automatically uses offline mode (100% free).
 
 📬 Contact Me
 

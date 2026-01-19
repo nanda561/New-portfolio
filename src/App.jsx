@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./Pages/Home";
 import NotFound from "./Pages/NotFound";
 import Preloader from "./Components/Preloader";
+import Chatbot from "./Components/Chatbot";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -57,6 +58,8 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            {/* ✅ AI Chatbot - Available on all pages */}
+            <Chatbot />
           </div>
         )}
       </Router>
