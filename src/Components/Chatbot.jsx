@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageCircle, X, Send, Loader2 } from 'lucide-react';
+import resumeUrl from '../assets/Dharmalingam_Nandakishore_Resume.pdf';
 
 // Import projects data dynamically
 const projectsData = [
@@ -50,8 +51,7 @@ const portfolioData = {
   github: "https://github.com/nanda561",
   instagram: "https://www.instagram.com/naughty.nanda/",
   whatsapp: "https://wa.me/9347521480",
-  resumeLink: "/Dharmalingam_Nandakishore_Resume.pdf",
-  education: "Bachelor of Engineering (Computer Science)",
+  education: "B.Tech in Mechatronics Engineering from Puducherry Technological University (2025)",
   location: "India",
 };
 
@@ -123,19 +123,9 @@ const Chatbot = () => {
       return `**${project.title}**\n\n${project.description}\n\nTechnologies: ${project.technologies.join(', ')}\n\nGitHub: ${project.github}`;
     }
 
-    // Education
-    if (msg.includes('education') || msg.includes('degree') || msg.includes('study')) {
-      return `Nanda holds a ${portfolioData.education}. He has strong academic foundations in software development, algorithms, and system design.`;
-    }
-
     // Contact
     if (msg.includes('contact') || msg.includes('email') || msg.includes('reach') || msg.includes('phone')) {
       return `You can reach Nanda through:\n\n📧 Email: ${portfolioData.email}\n📱 WhatsApp: ${portfolioData.phone}\n💼 LinkedIn: ${portfolioData.linkedin}\n🐙 GitHub: ${portfolioData.github}`;
-    }
-
-    // Resume
-    if (msg.includes('resume') || msg.includes('cv')) {
-      return `You can download Nanda's resume here:\n\n📄 [Download Resume](${portfolioData.resumeLink})\n\nIt includes detailed information about his experience, projects, and skills.`;
     }
 
     // Experience
@@ -249,14 +239,21 @@ Answer questions about Nanda in a friendly, professional tone. Keep responses co
     // Simulate typing delay
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    const response = useAPI 
-      ? await getOnlineResponse(inputValue)
-      : getOfflineResponse(inputValue);
+    const wantsResume = /\b(?:r[eé]sum[eé]|cv)\b/i.test(inputValue);
+    const wantsEducation = /\b(?:education|degree|study|studied|university|college|graduat\w*)\b/i.test(inputValue);
+    const response = wantsResume
+      ? "You can download Nanda's current résumé below."
+      : wantsEducation
+        ? `Nanda holds a ${portfolioData.education}.`
+        : useAPI
+          ? await getOnlineResponse(inputValue)
+          : getOfflineResponse(inputValue);
 
     const botMessage = {
       text: response,
       sender: 'bot',
       timestamp: new Date(),
+      showResumeLink: wantsResume,
     };
 
     setMessages((prev) => [...prev, botMessage]);
@@ -320,6 +317,11 @@ Answer questions about Nanda in a friendly, professional tone. Keep responses co
                   }`}
                 >
                   <p className="text-sm whitespace-pre-line">{msg.text}</p>
+                  {msg.showResumeLink && (
+                    <a href={resumeUrl} download className="mt-2 inline-block text-sm font-semibold underline">
+                      Download Résumé
+                    </a>
+                  )}
                   <span className="text-xs opacity-70 mt-1 block">
                     {msg.timestamp.toLocaleTimeString([], {
                       hour: '2-digit',
