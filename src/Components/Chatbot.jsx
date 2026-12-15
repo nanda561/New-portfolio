@@ -92,7 +92,7 @@ const Chatbot = () => {
     const msg = message.toLowerCase();
 
     // About commands
-    if (msg.includes('who') || msg.includes('about') || msg.includes('introduce')) {
+    if (!msg.includes('project') && (msg.includes('who') || msg.includes('about') || msg.includes('introduce'))) {
       return `${portfolioData.name} is a ${portfolioData.role} with a passion for creating innovative solutions. ${portfolioData.about}`;
     }
 
@@ -239,7 +239,8 @@ Answer questions about Nanda in a friendly, professional tone. Keep responses co
     // Simulate typing delay
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    const wantsResume = /\b(?:r[eé]sum[eé]|cv)\b/i.test(inputValue);
+    const plainInput = inputValue.normalize('NFD').replace(/\p{M}/gu, '');
+    const wantsResume = /\b(?:resume|cv)\b/i.test(plainInput);
     const wantsEducation = /\b(?:education|degree|study|studied|university|college|graduat\w*)\b/i.test(inputValue);
     const response = wantsResume
       ? "You can download Nanda's current résumé below."
